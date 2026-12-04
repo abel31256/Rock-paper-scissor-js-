@@ -82,8 +82,10 @@
             
             document.querySelector(".js-show-move").innerHTML =` you : <img class="move-img" src="images/${playerMove}-emoji.png"> computer : <img class="move-img" src="images/${computerMove}-emoji.png">`;
         }
+
         let setId = 0 ;
         let isautoPlaying;
+
        function autoPlay(){
         
          if(!isautoPlaying){
@@ -94,17 +96,21 @@
                 playGame(playerMove);
     
                   },1000);
+           
                    document.querySelector(".js-autoplay").innerHTML = "Stop autoplay";
                  isautoPlaying = true;
+           
          } else{
+           
             clearInterval(setId);
              document.querySelector(".js-autoplay").innerHTML = "Autoplay";
             isautoPlaying = false;
+           
          }
         
         
        }
-     
+
       function resetFun(){
         score = localStorage.removeItem('score');
         score = {
